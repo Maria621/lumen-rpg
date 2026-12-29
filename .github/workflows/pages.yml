@@ -25,6 +25,13 @@ jobs:
       - run: python -m pip install playwright==1.62.0
       - run: python -m playwright install --with-deps chromium
       - run: python tests/browser.py
+      - name: Build and test the isolated Tempestade preview
+        working-directory: tempestade
+        run: |
+          npm ci
+          npm test
+          npm run build
+          cp -r dist ../dist/tempestade
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
         with:

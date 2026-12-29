@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#102638" />
+    <title>Lúmen · Tempestade</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="game.js"></script>
+  </head>
+  <body>
+    <canvas aria-label="Ilha de Lúmen em três dimensões"></canvas>
+    <div id="labels"></div>
+    <section id="cover">
+      <div>
+        <small>✦ &nbsp; CRÔNICAS DO ARQUIPÉLAGO &nbsp; ✦</small>
+        <h1>Lúmen</h1>
+        <span class="edition">2.0</span>
+        <h2>Tempestade</h2>
+        <p>
+          Acenda o farol, atravesse o Bosque Rubro e descubra o segredo
+          escondido sob o gelo.
+        </p>
+        <button id="continue" class="primary" hidden>Continuar</button>
+        <button id="new" class="primary">Nova aventura</button>
+        <button id="rush">⚔ Prova dos cinco</button
+        ><button hidden id="account">Entrar ou criar conta</button
+        ><button id="import">Importar progresso</button>
+        <p id="db">Progresso salvo neste navegador</p>
+      </div>
+    </section>
+    <div id="hud" hidden>
+      <div id="profile">
+        <strong id="name"></strong><span id="life"></span
+        ><progress id="hp"></progress><span id="gold"></span>
+      </div>
+      <button id="goal" aria-label="Ir ao objetivo"></button>
+      <div id="camera">
+        <button id="rotate" aria-label="Girar câmera">↻</button
+        ><button id="zoom" aria-label="Alternar zoom">⊕</button>
+      </div>
+      <div id="bar">
+        <button id="map">Mapa</button><button id="shop">Loja</button
+        ><button id="inventory">Bolsa</button
+        ><button id="quests">Missões</button><button id="options">Menu</button>
+      </div>
+      <span id="saved" role="status"></span>
+    </div>
+    <section id="ring" hidden>
+      <div>
+        <b id="foe"></b><progress id="enemyHp" max="1"></progress
+        ><strong id="myHp"></strong>
+      </div>
+      <button id="pauseArena">Pausa</button>
+      <footer>
+        <small id="hint"></small><button id="dodge">Esquiva</button
+        ><button id="burst">Onda</button>
+      </footer>
+    </section>
+    <dialog>
+      <h2 id="title"></h2>
+      <div id="content"></div>
+      <div id="actions"></div>
+    </dialog>
+    <input type="file" id="file" accept=".json" hidden />
+  </body>
+</html>

@@ -35,7 +35,7 @@ Use **Menu → Exportar progresso** para baixar um JSON. No outro aparelho, sele
 
 ## Desenvolvimento
 
-Requer Node.js 24, npm, Python 3.12 para o servidor local e um navegador com WebGL 2.
+Requer Node.js 24, npm, Python 3.12 para o servidor local e um navegador moderno.
 
 ```sh
 npm ci
@@ -51,6 +51,7 @@ Abra [localhost:8000](http://127.0.0.1:8000). Execute a compilação novamente a
 | [path.js](src/path.js) | Busca em largura numa grade com oito direções. Cada segmento é verificado contra os obstáculos principais. |
 | [models.js](src/models.js) | Modelos originais compostos de geometria 3D. Partes estáticas são agrupadas para reduzir chamadas de desenho. |
 | [view.js](src/view.js) | Three.js, projeção ortográfica, iluminação, animação e conversão de cliques em coordenadas da ilha. |
+| [software.js](src/software.js) | Quando o WebGL 2 está indisponível, o processador desenha os mesmos triângulos com buffer de profundidade. Esse modo reduz a resolução e dispensa sombras dinâmicas. |
 | [storage.js](src/storage.js) | Transações em IndexedDB. A confirmação de gravação ocorre ao concluir a transação. |
 | [main.js](src/main.js) | Diálogos, eventos, movimento, som e atualização do painel. |
 
@@ -64,4 +65,4 @@ python -m playwright install chromium
 python tests/browser.py
 ```
 
-Os testes de regras percorrem a campanha com os três heróis. O teste de interface usa o Chromium com toque simulado, conclui a aventura, verifica a recuperação após recarregar a página e importa o arquivo exportado. O GitHub Actions testa cada pull request e publica a pasta dist no GitHub Pages quando a branch main passa nas verificações.
+Os testes de regras percorrem a campanha com os três heróis. O teste de interface usa o Chromium com toque simulado nos dois modos gráficos, conclui a aventura, verifica a recuperação após recarregar a página e importa o arquivo exportado. O GitHub Actions testa cada pull request e publica a pasta dist no GitHub Pages quando a branch main passa nas verificações.

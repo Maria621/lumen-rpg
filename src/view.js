@@ -1,3 +1,4 @@
+import { softwareRenderer } from "./software.js";
 import * as T from "three";
 import { actors, heroes, visible, objective } from "./game.js";
 import { island, person, group, bake, box, gem, cone } from "./models.js";
@@ -47,13 +48,18 @@ function prop(scene, id, a) {
 }
 
 export function makeView(canvas, onAction) {
-  const renderer = new T.WebGLRenderer({
-    canvas,
+  const context = canvas.getContext("webgl2", {
     antialias: true,
     alpha: false,
   });
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  const renderer = context
+    ? new T.WebGLRenderer({ canvas, context })
+    : softwareRenderer(canvas);
+  canvas.dataset.renderer = context ? "webgl2" : "software";
+  if (context) {
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = T.PCFSoftShadowMap;
+  }
   const scene = new T.Scene(),
     camera = new T.OrthographicCamera(-10, 10, 8, -8, 0.1, 120);
   scene.background = new T.Color(0x69d9e5);

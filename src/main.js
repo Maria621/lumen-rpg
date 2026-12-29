@@ -40,7 +40,7 @@ let notice = 0,
 try {
   view = makeView(document.querySelector("canvas"), go);
 } catch (error) {
-  $("db").textContent = "Ative o WebGL 2 no navegador para jogar.";
+  $("db").textContent = "Falha gráfica. Recarregue em um navegador atualizado.";
   throw error;
 }
 function chime(base = 523) {

@@ -7,12 +7,13 @@ from threading import Thread
 from playwright.sync_api import expect, sync_playwright
 
 
-def adventure(page):
+def adventure(page, renderer):
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.set_default_timeout(30000)
     expect.set_options(timeout=30000)
     page.goto(BASE)
+    expect(page.locator("canvas")).to_have_attribute("data-renderer", renderer)
     page.locator("#new").tap()
     page.locator(".hero").first.tap()
     page.locator("#actions button").first.click()
@@ -79,9 +80,10 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, dir
     Thread(target=http.serve_forever, daemon=True).start()
     BASE = f"http://127.0.0.1:{http.server_port}/"
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"),
-                                     args=["--enable-unsafe-swiftshader"])
-        adventure(browser.new_page(viewport={"width": 390, "height": 780},
-                                   device_scale_factor=.5, has_touch=True))
-        browser.close()
+        for renderer, flag in [("webgl2", "--enable-unsafe-swiftshader"),
+                               ("software", "--disable-webgl")]:
+            browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"), args=[flag])
+            adventure(browser.new_page(viewport={"width": 390, "height": 780},
+                                       device_scale_factor=.5, has_touch=True), renderer)
+            browser.close()
     http.shutdown()

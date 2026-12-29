@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#102638" />
+    <title>Lúmen · O Farol das Marés</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="game.js"></script>
+  </head>
+  <body>
+    <canvas aria-label="Ilha de Lúmen em três dimensões"></canvas>
+    <div id="labels"></div>
+    <section id="cover">
+      <div>
+        <small>✦ &nbsp; CRÔNICAS DA ILHA &nbsp; ✦</small>
+        <h1>Lúmen</h1>
+        <h2>O Farol das Marés</h2>
+        <p>
+          A última luz se apagou. Os barcos ainda estão no mar. Reúna os
+          fragmentos de magia e guie a frota de volta.
+        </p>
+        <button id="continue" class="primary" hidden>Continuar</button>
+        <button id="new" class="primary">Nova aventura</button>
+        <button id="import">Importar progresso</button>
+        <p id="db"></p>
+      </div>
+    </section>
+    <div id="hud" hidden>
+      <div id="profile">
+        <strong id="name"></strong><span id="life"></span
+        ><progress id="hp"></progress>
+      </div>
+      <button id="goal" aria-label="Ir ao objetivo"></button>
+      <div id="camera">
+        <button id="rotate" aria-label="Girar câmera">↻</button
+        ><button id="zoom" aria-label="Alternar zoom">⊕</button>
+      </div>
+      <div id="bar">
+        <button id="inventory">Bolsa</button><button id="quests">Missões</button
+        ><button id="options">Menu</button>
+      </div>
+      <span id="saved" role="status"></span>
+    </div>
+    <dialog>
+      <h2 id="title"></h2>
+      <div id="content"></div>
+      <div id="actions"></div>
+    </dialog>
+    <input type="file" id="file" accept=".json" hidden />
+  </body>
+</html>
